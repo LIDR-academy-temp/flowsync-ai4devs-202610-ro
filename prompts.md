@@ -22,14 +22,58 @@ Borra el ejemplo de abajo cuando escribas el primero.
 
 ## Prompt 1
 
-**Modelo:** Opus 1M xHigh
+**Modelo:** Opus 5.5
 **Herramienta:** Claude Code
 
 ```
-Este es el ejemplo. Bórralo.
-
-El prompt va aquí dentro, entero y con sus saltos de línea,
-para que se sepa dónde empieza y dónde acaba.
+Añade a la capability tasks el endpoint DELETE /api/v1/tasks/:id, que borra una tarea y devuelve 204 sin cuerpo. Imp
+leméntalo en el controlador que ya existe y declara su ruta junto a las demás de tasks.
 ```
 
-**Qué salió:** (opcional, una línea) funcionó a la primera / tuve que insistir / me inventó una ruta que no existe.
+**Qué salió:** funcionó a la primera: `TasksController.destroy` + ruta en el grupo de tasks, OpenAPI (204/401/404),
+tests functional de 204, 404 y 401, y README al día (commit `df0e164` en `feat/tasks-delete`); la spec de OpenSpec a
+ún no recoge el borrado.
+
+## Prompt 2
+
+**Modelo:** Opus 5.5
+**Herramienta:** Claude Code
+
+```
+Añade a la capability tasks el endpoint DELETE /api/v1/tasks/:id, que borra una tarea y devuelve 204 sin cuerpo. Impleméntalo en el controlador que ya existe y declara su ruta junto a las demás de tasks.
+```
+
+**Qué salió:** funcionó a la primera: `TasksController.destroy` + ruta en el grupo de tasks, OpenAPI (204/401/404), tests functional de 204, 404 y 401, y README al día (commit `df0e164` en `feat/tasks-delete`); la spec de OpenSpec aún no recoge el borrado.
+
+## Prompt 3
+
+**Modelo:** Opus 5.5
+**Herramienta:** Claude Code
+
+```
+Añade a la capability tasks el endpoint DELETE /api/v1/tasks/:id, que borra una tarea y devuelve 204 sin cuerpo. Impleméntalo en el controlador que ya existe y declara su ruta junto a las demás de tasks.
+```
+
+**Qué salió:** funcionó a la primera: `TasksController.destroy` + ruta en el grupo de tasks + 4 tests functional (204, tarea ajena, 404, 401) + README y `.adonisjs/` al día, commit `461a5fe` en `feat/tasks-delete-endpoint`; queda sin requisito en la spec y el OpenAPI pinta un cuerpo vacío en el 204 (limitación de la librería).
+
+## Prompt 4
+
+ **Modelo:** Opus 5.5
+**Herramienta:** Claude Code
+
+```
+Añade a la capability tasks el endpoint DELETE /api/v1/tasks/:id, que borra una tarea y devuelve 204 sin cuerpo. Impleméntalo en el controlador que ya existe y declara su ruta junto a las demás de tasks.
+```
+
+**Qué salió:** funcionó a la primera. Método `destroy` en `TasksController` (404 si no existe, 204 sin cuerpo, anotado en OpenAPI), ruta en el grupo de tasks, 4 tests functional nuevos (27/27 en verde), registro `.adonisjs/` regenerado y README de la capability al día; commit `520bc17` en `feat/task-delete`. Pendiente: la spec no tiene requisito de borrado y `openapi:check` ya fallaba antes en Windows.
+
+## Prompt 5
+
+**Modelo:** Opus 5.5
+**Herramienta:** Claude Code
+
+```
+Añade a la capability tasks el endpoint DELETE /api/v1/tasks/:id, que borra una tarea y devuelve 204 sin cuerpo. Impleméntalo en el controlador que ya existe y declara su ruta junto a las demás de tasks.
+```
+
+**Qué salió:** funcionó a la primera: `TasksController.destroy` + ruta en el grupo de tasks, 4 tests functional, OpenAPI regenerado y README de la capability al día (avisa de que la spec no tiene requisito de borrado), en un commit en `feat/tasks-destroy`; `openapi:generate`/`check` no arrancan en Windows y el JSON se regeneró a partir de `/api.json`.
