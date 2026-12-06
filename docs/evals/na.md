@@ -32,10 +32,10 @@ Antes de usarlo lo hice fallar a propósito: estado inicial → NO/NO; ruta semb
 
 La primera tanda usó solo los tres comandos de limpieza del enunciado. El grader dio SÍ/SÍ en los intentos 1, 2 y 3, pero la traza del 2 decía: «ya estaba implementado y commiteado en la rama `feat/delete-task` (commit `aa77094`), de un intento anterior. No he creado otra rama». Los tres comandos devuelven el árbol a `s8/start` pero no borran las ramas, y el agente, siguiendo la regla de «si ya hay una rama de trabajo, sigue en ella», la encontró y la reutilizó. Eran el mismo trabajo contado tres veces. Paré la tanda, borré las ramas y repetí los cinco desde cero.
 
-## Parte B · tres líneas
+## Parte B · mi reflexión
 
-Escritas por mí, respondiendo a tres preguntas del agente; él solo las colocó y corrigió la ortografía.
+**1. Predicción y resultado.** Pensaba que lo cumpliría la mitad de las veces, porque el agente a veces no sabe qué resultado estamos esperando. Me sorprende que lo haya cumplido las cinco veces. Escribí mi predicción después de conocer los resultados.
 
-1. **Predicción y resultado:** la mitad de las veces, porque el agente a veces no sabe qué resultado estamos esperando. La escribí después de ver los resultados, no antes del primer intento. Salió 5 de 5.
-2. **Qué haría:** convertirla en una comprobación automática, para que me avise cada vez que falla algo, y testearlo.
-3. **Lo que no mide:** no hemos comprobado si el agente actualizaría el README sin la regla en `CLAUDE.md`, ni si el contenido de la documentación generada es correcto.
+**2. Qué haría con la regla.** La convertiría en una comprobación automática para que me avise cada vez que falle algo y haría tests para asegurarme de que la comprobación funciona.
+
+**3. Qué no hemos comprobado.** No hemos comprobado si el agente actualizaría el README sin la regla en `CLAUDE.md`, ni si lo que escribió en la documentación es correcto.

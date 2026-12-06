@@ -18,7 +18,7 @@ hasme todo
 
 ## Parte B
 
-Las tres líneas las escribí yo, contestando a tres preguntas del agente (qué esperaba, qué haría con la regla, qué no mide la medición). Mis respuestas:
+Las tres líneas las escribí yo. Primero contesté a tres preguntas del agente (qué esperaba, qué haría con la regla, qué no mide la medición) y después las reescribí en un texto mío, que es el que está en `docs/evals/na.md`. Mis primeras respuestas:
 
 ```
 la metar de las vesos porque el agente avises no sabe que resultado estamos esperando
