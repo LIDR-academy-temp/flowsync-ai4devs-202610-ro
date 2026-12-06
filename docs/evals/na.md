@@ -34,6 +34,8 @@ La primera tanda usó solo los tres comandos de limpieza del enunciado. El grade
 
 ## Parte B · tres líneas
 
-1. **Predicción y resultado:** no anoté predicción antes del primer intento, así que no hay nada con qué compararlo; el resultado son 5 de 5 intentos válidos con el README actualizado, en el mismo commit que la ruta y con el OpenAPI regenerado.
-2. **Qué haría:** no la borraría todavía ni la reescribiría: la convertiría en una comprobación automática (si un commit toca `start/routes.ts` o un controlador de una capability y no toca su `README.md`, falla), porque se puede comprobar con código y cuesta poco, y porque 5 de 5 sin línea base no demuestra que la regla aporte nada: puede que el agente lo haga igual sin ella.
-3. **Lo que no mide:** no hay línea base sin la regla (no sé cuánto aporta); el grader solo mira que el README nombre la ruta, no que lo que dice sea correcto; cinco intentos en un solo modelo, en modo no interactivo con permisos ya aceptados, y con una tarea fácil (el README tiene una tabla de endpoints que pide una fila más); y el reset del enunciado dejaba pasar el contagio entre intentos, que el grader no detectó y solo se vio leyendo la traza.
+Escritas por mí, respondiendo a tres preguntas del agente; él solo las colocó y corrigió la ortografía.
+
+1. **Predicción y resultado:** la mitad de las veces, porque el agente a veces no sabe qué resultado estamos esperando. La escribí después de ver los resultados, no antes del primer intento. Salió 5 de 5.
+2. **Qué haría:** convertirla en una comprobación automática, para que me avise cada vez que falla algo, y testearlo.
+3. **Lo que no mide:** no hemos comprobado si el agente actualizaría el README sin la regla en `CLAUDE.md`, ni si el contenido de la documentación generada es correcto.

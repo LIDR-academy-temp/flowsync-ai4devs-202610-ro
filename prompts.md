@@ -14,7 +14,23 @@ vamos hacer el ejersisio8
 hasme todo
 ```
 
-**Qué salió:** preparó `s8/start` desde el repo del curso (`make setup` con Node 24, 23 tests en verde), escribió y validó el grader, lanzó los cinco intentos, descubrió que la primera tanda estaba contaminada, la repitió y redactó `docs/evals/na.md`, incluidas las tres líneas de la Parte B. No hubo predicción previa.
+**Qué salió:** preparó `s8/start` desde el repo del curso (`make setup` con Node 24, 23 tests en verde), escribió y validó el grader, lanzó los cinco intentos, descubrió que la primera tanda estaba contaminada, la repitió y redactó la Parte A de `docs/evals/na.md`. No hubo predicción previa.
+
+## Parte B
+
+Las tres líneas las escribí yo, contestando a tres preguntas del agente (qué esperaba, qué haría con la regla, qué no mide la medición). Mis respuestas:
+
+```
+la metar de las vesos porque el agente avises no sabe que resultado estamos esperando
+```
+
+```
+convertir una comprovacio automatica para que me avisa cada ves ue falla algo y testearlo
+```
+
+```
+No hemos comprobado si el agente actualizaría el README sin la regla en CLAUDE.md, ni si el contenido de la documentación generada es correcto.
+```
 
 ## El encargo medido (cinco veces, una sesión nueva cada vez)
 
