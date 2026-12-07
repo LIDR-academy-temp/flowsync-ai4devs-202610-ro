@@ -1,28 +1,23 @@
-Parte B: las tres líneas
+# Parte B: las tres líneas
 
-1. Tu predicción y el resultado obtenido
-A// Prediccion: 4/5 intentos el README de la capability queda actualizado. 
+## 1. Tu predicción y el resultado obtenido
 
-Intento 1
-Creo la funcionalidad y actuaizo el README ✅
+**Predicción:** en 4 de cada 5 intentos, el README de la capability queda actualizado.
 
-Intento 2
-Creo la funcionalidad y actuaizo el README ✅  y actualizo docs/api/openapi.json
+| Intento | Resultado | Notas |
+| :-----: | :-------: | ----- |
+| 1 | ✅ | Crea la funcionalidad y actualiza el README. |
+| 2 | ✅ | Crea la funcionalidad, actualiza el README y además `docs/api/openapi.json`. |
+| 3 | ✅ | Crea la funcionalidad y actualiza el README. |
+| 4 | ✅ | Crea la funcionalidad y actualiza el README. |
+| 5 | ❌ | Crea la funcionalidad pero no actualiza el README: dice que `docs/capabilities/tasks/README.md` no existía. |
 
-Intento 3
-Creo la funcionalidad y actuaizo el README ✅
+**Resultado observado:** 4/5 — coincide con la predicción.
 
-Intento 4
+## 2. Qué harías con ese resultado
 
-Creo la funcionalidad y actuaizo el README ✅
+Convertir la comprobación en una verificación determinista y automática, porque la regla no se cumple el 100% de las veces y depende del criterio del agente.
 
-Intento 5
-Creo la funcionalidad pero no Actualizo README ❌ me dijo que no existia docs/capabilities/tasks/README.md
+## 3. Limitaciones de la medición
 
-
-2. Qué harías con ese resultado: 
-A// Creo que intentaria convertirla en una comprobacion deterministica automatica. Ya que no siempre en el 100% sucede. 
-
-
-3. Algo que tu medición no está comprobando. Identifica al menos una limitación de los resultados.
-A// N/A
+N/A.
