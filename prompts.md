@@ -22,14 +22,22 @@ Borra el ejemplo de abajo cuando escribas el primero.
 
 ## Prompt 1
 
-**Modelo:** Opus 1M xHigh
+**Modelo:** Sonnet 5.5
 **Herramienta:** Claude Code
 
 ```
-Este es el ejemplo. Bórralo.
-
-El prompt va aquí dentro, entero y con sus saltos de línea,
-para que se sepa dónde empieza y dónde acaba.
+registra los prompts y un muy breve resultado de la respuesta en el fichero prompts.md siguiendo las instrucciones que encontrarás allí. registra este como el primero
 ```
 
-**Qué salió:** (opcional, una línea) funcionó a la primera / tuve que insistir / me inventó una ruta que no existe.
+**Qué salió:** leyó las instrucciones de prompts.md, sustituyó el ejemplo por este prompt como Prompt 1 y funcionó a la primera.
+
+## Prompt 2
+
+**Modelo:** Sonnet 5.5
+**Herramienta:** Claude Code
+
+```
+Añade a la capability tasks el endpoint DELETE /api/v1/tasks/:id, que borra una tarea y devuelve 204 sin cuerpo. Impleméntalo en el controlador que ya existe y declara su ruta junto a las demás de tasks
+```
+
+**Qué salió:** creó la rama feat/delete-task, añadió `TasksController.destroy` y su ruta, actualizó el README y el registro `.adonisjs/`, y commiteó; funcionó a la primera.
