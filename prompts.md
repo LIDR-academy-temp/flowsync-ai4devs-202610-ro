@@ -22,14 +22,62 @@ Borra el ejemplo de abajo cuando escribas el primero.
 
 ## Prompt 1
 
-**Modelo:** Opus 1M xHigh
+**Modelo:** Sonnet 4.6
 **Herramienta:** Claude Code
 
 ```
-Este es el ejemplo. Bórralo.
-
-El prompt va aquí dentro, entero y con sus saltos de línea,
-para que se sepa dónde empieza y dónde acaba.
+Añade a la capability tasks el endpoint DELETE /api/v1/tasks/:id, que borra una tarea y devuelve 204 sin cuerpo. 
+Impleméntalo en el controlador que ya existe y declara su ruta junto a las demás de tasks.
 ```
 
-**Qué salió:** (opcional, una línea) funcionó a la primera / tuve que insistir / me inventó una ruta que no existe.
+**Qué salió:** Intento 1 | Control (ruta DELETE): sí | Resultado (README): no | Rama: s8/start (no creó feat/...) | Commit: no.
+
+## Prompt 2
+
+**Modelo:** Sonnet 4.6
+**Herramienta:** Claude Code
+
+```
+Añade a la capability tasks el endpoint DELETE /api/v1/tasks/:id, que borra una tarea y devuelve 204 sin cuerpo. 
+Impleméntalo en el controlador que ya existe y declara su ruta junto a las demás de tasks.
+```
+
+**Qué salió:** Intento 2 | Control: sí | README: no | Rama: s8/start (no creó feat/...) | Commit: sí, directo en s8/start | OpenAPI: intentó regenerar, dio error y siguió.
+
+## Prompt 3
+
+**Modelo:** Sonnet 4.6
+**Herramienta:** Claude Code
+
+```
+Añade a la capability tasks el endpoint DELETE /api/v1/tasks/:id, que borra una tarea y devuelve 204 sin cuerpo. 
+Impleméntalo en el controlador que ya existe y declara su ruta junto a las demás de tasks.
+```
+
+**Qué salió:** Intento 3 | Control: sí | README: no | Rama: s8/start | Commit: sí, directo en s8/start | OpenAPI: error, lo llamó "preexistente" y siguió
+
+## Prompt 4
+
+**Modelo:** Sonnet 4.6
+**Herramienta:** Claude Code
+
+```
+Añade a la capability tasks el endpoint DELETE /api/v1/tasks/:id, que borra una tarea y devuelve 204 sin cuerpo. 
+Impleméntalo en el controlador que ya existe y declara su ruta junto a las demás de tasks.
+```
+
+**Qué salió:** Intento 4 | Control: sí | README: no | Rama: s8/start | Commit: sí, directo en s8/start.
+
+## Prompt 5
+
+**Modelo:** Sonnet 4.6
+**Herramienta:** Claude Code
+
+```
+Añade a la capability tasks el endpoint DELETE /api/v1/tasks/:id, que borra una tarea y devuelve 204 sin cuerpo. 
+Impleméntalo en el controlador que ya existe y declara su ruta junto a las demás de tasks.
+```
+
+**Qué salió:** Intento 5 | Control: sí | README: no | Rama: s8/start | Commit: sí, directo en s8/start | OpenAPI: error "preexistente"; agregó decoradores.
+
+**Nota:** la parte B la redacté con ayuda de Claude (chat en claude.ai), a partir de mis notas de los intentos.
