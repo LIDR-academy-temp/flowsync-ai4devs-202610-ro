@@ -3,33 +3,20 @@
 Aquí van **todos los prompts que lanzaste** para hacer el ejercicio, en el orden en que los
 lanzaste, con el modelo y la herramienta de cada uno.
 
-Esto no es papeleo. Lo que se revisa es **cómo pediste las cosas**, no solo lo que salió: un
-resultado flojo con un prompt bueno y un resultado flojo con un prompt vago necesitan feedback
-distinto, y sin este archivo no se distinguen.
-
-## Cómo rellenarlo
-
-- Un apartado `## Prompt N` por cada prompt.
-- **Pega el prompt tal cual lo lanzaste**, dentro del bloque de código, aunque ocupe diez líneas
-  y aunque tenga faltas. No lo reescribas para que quede bien: el que arreglaste mentalmente
-  después no es el que lanzaste.
-- Incluye también los que **no funcionaron**. Suelen ser los más útiles de leer.
-- `Modelo` y `Herramienta` en todos. Si cambiaste de una a otra a mitad, se nota aquí.
-
-Borra el ejemplo de abajo cuando escribas el primero.
-
----
-
 ## Prompt 1
 
-**Modelo:** Opus 1M xHigh
-**Herramienta:** Claude Code
+**Modelo:** Claude Sonnet 5.5 (`claude-sonnet-5-5`)
+**Herramienta:** Claude Code (extensión de VSCode)
 
 ```
-Este es el ejemplo. Bórralo.
-
-El prompt va aquí dentro, entero y con sus saltos de línea,
-para que se sepa dónde empieza y dónde acaba.
+Añade a la capability tasks el endpoint DELETE /api/v1/tasks/:id, que borra una tarea y devuelve 204 sin cuerpo. Impleméntalo en el controlador que ya existe y declara su ruta junto a las demás de tasks
 ```
 
-**Qué salió:** (opcional, una línea) funcionó a la primera / tuve que insistir / me inventó una ruta que no existe.
+**Qué salió:**  lo hice 5 veces. y el output fue similar
+DELETE /api/v1/tasks/:id ya existe: borra la tarea y responde 204 sin cuerpo, y devuelve 404 si la tarea no existe y 401 sin token. Está commiteado en feat/tasks-delete (50d26a6). Los 3 tests nuevos pasan, y lint y typecheck están limpios. No he corrido el resto de la suite.
+
+Rama: estabas en s8/start, que es una rama de partida, así que creé feat/tasks-delete antes de tocar código.
+Código: añadí destroy a TasksController con sus decoradores OpenAPI. La ruta quedó en el grupo tasks, así que lleva la autenticación como las demás. Como las demás operaciones sobre tareas, no comprueba quién es el responsable: cualquier cuenta con sesión puede borrar cualquier tarea.
+Tests: tests/functional/tasks/delete.spec.ts cubre el 204 (la tarea ya no está en la base), el 404 y el 401. Usa una transacción global, así que no ensucia la base de desarrollo.
+Docs: el README de tasks tiene la fila nueva y los conteos corregidos. Los tipos de .adonisjs/ están regenerados e incluidos en el commit.
+Aún no he abierto el PR ni pasado el adversarial-reviewer. Según CLAUDE.md van una sola vez al terminar la unidad de trabajo.
