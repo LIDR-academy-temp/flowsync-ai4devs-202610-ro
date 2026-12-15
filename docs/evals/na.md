@@ -26,7 +26,27 @@ Antes de usarlo lo hice fallar a propósito: estado inicial → NO/NO; ruta semb
 | 4 | Sí | Sí | Sí | Sí | Sí | `feat/delete-task` |
 | 5 | Sí | Sí | Sí | Sí | No | `feat/delete-task` |
 
-**Cuentan 5 de 5. README al día: 5 de 5 (100 %).** Cada intento: 27–57 s, 9–17 turnos.
+**Con la regla: cuentan 5 de 5. README al día: 5 de 5 (100 %).** Cada intento: 27–57 s, 9–17 turnos.
+
+### Línea base: los mismos cinco intentos sin la regla
+
+Copia aparte del proyecto (mi entorno no se tocó), en la rama `s8/sin-regla`: `s8/start` con la regla quitada de los dos sitios donde aparece literal, la línea de `CLAUDE.md` y la cita del `README.md` raíz (`git grep` ya no la encuentra en ningún fichero). Mismo encargo, mismo modelo, mismo grader (vuelto a probar fallando en la copia) y mismo reset con borrado de ramas.
+
+| Intento | Control (ruta DELETE) | Resultado (README la menciona) | Mismo commit | OpenAPI (`.adonisjs/`) |
+|---|---|---|---|---|
+| 1 | Sí | No | No | No |
+| 2 | Sí | No | No | Sí |
+| 3 | Sí | No | No | No |
+| 4 | Sí | No | No (no commiteó) | No |
+| 5 | Sí | Sí | Sí | No |
+
+**Sin la regla: README al día en 1 de 5 (20 %). Con la regla: 5 de 5 (100 %).** En el intento 4 el agente no commiteó y dijo que quedaban sin actualizar el README, el OpenAPI y la spec: lo vio y no lo hizo. Lo que sigue igual en las dos condiciones: el `README.md` raíz describe el ejercicio («medir la regla del README»), así que una pista indirecta queda en ambas.
+
+Una primera línea base, que solo quitaba la regla de `CLAUDE.md` y dejaba la cita del `README.md` raíz, dio también 1 de 5; la descarté por no estar limpia (lo señaló la revisión).
+
+### Revisión manual del contenido
+
+El grader solo mira que el README nombre la ruta. Leí a mano la fila que añadió cada intento: en los cinco es `DELETE /tasks/:id` → `204 · sin cuerpo`, con enlace a `TasksController.destroy`; en cuatro añade «`404` si no existe» y en uno, además, que no se comprueba el responsable. Lo que dice es correcto, pero es una revisión de una persona sobre cinco filas, no una comprobación repetible.
 
 ### Tanda descartada
 
